@@ -195,6 +195,28 @@ class Mapping(Base):
         self.assertProblem("API-50")
 
 
+class References(Base):
+    def test_compliance_file_refers_to_missing_rule(self):
+        (self.comp / "gdpr.md").write_text("See API-99 for logs.\n", encoding="utf-8")
+        self.assertProblem("gdpr.md: refers to API-99")
+
+    def test_skill_refers_to_missing_rule(self):
+        (self.skill / "SKILL.md").write_text("# Skill\nSee WEB-42.\n", encoding="utf-8")
+        self.assertProblem("SKILL.md: refers to WEB-42")
+
+    def test_domain_file_refers_to_missing_rule(self):
+        self.set_api(self.api().replace("Do the thing.", "Do the thing (see MOB-77).", 1))
+        self.assertProblem("api-backend.md: refers to MOB-77")
+
+    def test_reference_to_existing_rule_is_fine(self):
+        (self.comp / "gdpr.md").write_text("See API-01 and MOB-10.\n", encoding="utf-8")
+        self.assertEqual(self.lint(), [])
+
+    def test_framework_identifiers_are_not_rule_references(self):
+        (self.comp / "gdpr.md").write_text("CWE-79 and API1:2023 are not rule ids.\n", encoding="utf-8")
+        self.assertEqual(self.lint(), [])
+
+
 class Domains(Base):
     def test_extra_file(self):
         (self.dom / "cloud.md").write_text("x\n", encoding="utf-8")

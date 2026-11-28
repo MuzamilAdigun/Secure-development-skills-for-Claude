@@ -23,6 +23,7 @@ RULE_LIKE = re.compile(r"^\s*#{1,6}\s*[A-Z]{3}-\d")
 TAGS = re.compile(r"^\[[^\[\]]+\]$")
 FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 MAPPING_ID = re.compile(r"^\|\s*([A-Z]{3}-\d{2})\s*\|")
+RULE_REFERENCE = re.compile(r"\b((?:API|WEB|MOB|INF)-\d{2})\b")
 MAX_SKILL_LINES = 200
 MAX_DOMAIN_LINES = 500
 MIN_RULES, MAX_RULES = 10, 20
@@ -157,6 +158,25 @@ def lint(skill_dir=SKILL):
             errors.append(f"mapping.md: {rule_id} is not listed")
         for rule_id in sorted(mapping_ids - seen):
             errors.append(f"mapping.md: {rule_id} has a row but no such rule exists")
+
+    # Every rule id mentioned anywhere in the skill must be a rule that exists.
+    referencing = [(skill_dir / "SKILL.md", "SKILL.md")]
+    referencing += [(domains_dir / name, name) for name in DOMAINS]
+    referencing += [
+        (skill_dir / "references" / "compliance" / name, name)
+        for name in COMPLIANCE
+        if name != "mapping.md"
+    ]
+    for path, label in referencing:
+        if not path.exists():
+            continue
+        lines = read(path, errors, label).splitlines()
+        kinds, _ = scan_fences(lines)
+        # Code examples may contain look-alike tokens (ticket keys), so only prose counts.
+        prose = "\n".join(line for line, kind in zip(lines, kinds) if kind is None)
+        mentioned = set(RULE_REFERENCE.findall(prose))
+        for rule_id in sorted(mentioned - seen):
+            errors.append(f"{label}: refers to {rule_id}, which is not a rule")
 
     return errors
 
