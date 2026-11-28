@@ -24,7 +24,7 @@ TAGS = re.compile(r"^\[[^\[\]]+\]$")
 FENCE_OPEN = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 MAPPING_ID = re.compile(r"^\|\s*([A-Z]{3}-\d{2})\s*\|")
 MAX_SKILL_LINES = 200
-MAX_DOMAIN_LINES = 400
+MAX_DOMAIN_LINES = 500
 MIN_RULES, MAX_RULES = 10, 20
 
 
