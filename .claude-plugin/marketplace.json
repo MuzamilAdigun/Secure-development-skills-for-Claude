@@ -11,12 +11,6 @@
     {
       "name": "secure-by-design",
       "source": "./",
-      "description": "Threat model before code, non-negotiable secure coding rules, and domain rule sets mapped to OWASP, ASVS, CWE and NIST SSDF.",
-      "version": "0.1.0",
-      "author": {
-        "name": "Muzamil Kolawole"
-      },
-      "keywords": ["security", "owasp", "asvs", "ssdf", "threat-model"],
       "category": "security"
     }
   ]
