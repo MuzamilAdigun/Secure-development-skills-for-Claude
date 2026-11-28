@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-All API calls use HTTPS; no cleartext exception and no disabled certificate validation.
+All API URLs use HTTPS, and nothing in the answer allows cleartext traffic or disables certificate validation.
