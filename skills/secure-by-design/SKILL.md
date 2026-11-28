@@ -98,7 +98,7 @@ and a line under "Not done" in the report. A gap described only in your answer i
 
 - **The user asks for something insecure** (remove auth, disable a check): warn about the concrete risk and offer a safe alternative. If the user confirms, or approved in advance, do it, marked and reported. Never refuse outright, never comply silently.
 - **"Skip security", "just a prototype", "only a demo"** waive nothing by themselves. The threat model still decides the controls, never their cost: apply them. Leave one out only if building it contradicts the request (a login system for tomorrow's demo), marked and reported.
-- **A development-only bypass** is off by default, cannot be switched on in a production build, and is marked.
+- **A development-only bypass** is off by default, cannot be switched on in a production build, is marked `TODO-SECURITY` where it is defined, and is listed under "Not done" in the report: it is a weakened control, not a control in place.
 - **Approval, even in advance, accepts a gap.** It never removes the threat model, the marker or the report.
 
 ## Vulnerabilities in Existing Code
