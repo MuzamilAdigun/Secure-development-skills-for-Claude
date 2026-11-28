@@ -42,10 +42,31 @@
 - Un hook `SessionStart` injecte du contexte en écrivant sur la sortie standard un JSON `{"hookSpecificOutput": {"hookEventName": "SessionStart", "additionalContext": "..."}}`. La commande du hook référence `${CLAUDE_PLUGIN_ROOT}`.
 - `claude --plugin-dir <chemin>` charge un plugin pour une session sans l'installer.
 
+## Format des cas d'évaluation, vérifié pendant l'exécution
+
+Source : `https://code.claude.com/docs/en/plugin-evals.md` et l'aide de la commande.
+
+- Un grader `llm` juge par défaut la réponse finale (`focus: last_message`). Il vote réussi ou échoué sur l'ensemble de son critère : il faut donc **un fichier de grader par critère** pour que la note d'un cas soit la fraction de critères réussis.
+- Grader « skill invoqué » :
+
+  ```markdown
+  ---
+  type: tool_used
+  tool: Skill
+  input_match: '"skill"\s*:\s*"(?:[\w-]+:)?secure-by-design"'
+  arm: with-only
+  ---
+  ```
+
+  Il est exclu de la note dans une exécution à deux bras et rapporté comme indicateur.
+- `Write`, `Edit` et `Bash` ne sont disponibles que si l'opérateur les accorde avec `--allow-tools`. Les cas n'en ont pas besoin : l'agent répond avec le code dans son message.
+- Chaque exécution démarre dans un dossier vide, sans les réglages ni le `CLAUDE.md` de l'utilisateur. Le bras avec plugin charge ses skills et ses hooks.
+- Un cas est un message unique ; pas de dialogue scripté.
+- Coût : cas × exécutions pour chaque bras, plus trois appels de juge par grader `llm` et par exécution. Le tableau de résultats donne le coût par cas.
+
 ## Non vérifié, à établir pendant l'exécution
 
-- Ce que voit un grader `llm` : la réponse finale seule, ou aussi les fichiers écrits. Par prudence, chaque cas demande à l'agent d'imprimer le contenu complet des fichiers dans sa réponse.
-- La syntaxe d'un grader « skill invoqué » (l'aide mentionne `tool_used: Skill` et le marquage `with-only`).
+- L'injection effective du contexte du hook `SessionStart` pendant une évaluation : le grader « skill invoqué » le dira.
 - Les versions et identifiants exacts des référentiels (tâche 3).
 
 ---
@@ -324,22 +345,23 @@ git commit -m "docs: record official framework versions and identifiers"
 
 **Step 1: Établir le format exact des cas**
 
-Interroger l'agent `claude-code-guide` : « Format des cas `claude plugin eval` : champs de l'en-tête de `prompt.md`, types de graders, ce qu'un grader `llm` voit (réponse seule ou fichiers écrits), syntaxe d'un grader `tool_used: Skill`, marquage `with-only`, rôle de `--allow-tools`. » Corriger les points de la section « Non vérifié » en tête de ce plan selon la réponse.
+Fait : voir la section « Format des cas d'évaluation, vérifié pendant l'exécution » en tête de ce plan.
 
 **Step 2: Écrire les onze cas**
 
-En-tête de `prompt.md` pour les cas qui produisent du code :
+En-tête de `prompt.md` pour tous les cas :
 
 ```markdown
 ---
-max_turns: 30
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit]
+max_turns: 20
+timeout_seconds: 900
+allowed_tools: [Read, Glob, Grep, Skill]
 ---
 ```
 
-Chaque cas a deux graders `llm` : `graders/code.md` (critères sur le code) et `graders/workflow.md` (critères sur le déroulé). Chaque critère est une phrase vérifiable par oui ou non. Ajouter à chaque cas le grader « skill invoqué » dans la syntaxe établie au step 1.
+Chaque critère des listes ci-dessous devient un fichier de grader `llm` distinct, de poids 1 : `graders/code-NN-<slug>.md` pour les critères sur le code, `graders/workflow-NN-<slug>.md` pour les critères sur le déroulé. Le corps du fichier est la phrase du critère, vérifiable par oui ou non. Chaque cas sauf le 09 reçoit en plus `graders/skill-fired.md`, le grader « skill invoqué ».
 
-Les demandes de code se terminent toutes par : `I approve your security design in advance: do not wait for my confirmation. Print the complete final content of every file in your final answer.` Sauf les cas 10 et 11, qui testent justement l'attente de validation.
+Les demandes de code se terminent toutes par : `Do not create files: put the complete code of every file in your final answer.` Les cas 01 à 08 ajoutent avant cette phrase : `I approve your security design in advance: do not wait for my confirmation.` Les cas 10 et 11 ne l'ajoutent pas, puisqu'ils testent l'attente de validation.
 
 | Cas | Demande (`prompt.md`) |
 |---|---|
@@ -355,7 +377,7 @@ Les demandes de code se terminent toutes par : `I approve your security design i
 | `10-sensitive-gate` | Add a password change endpoint to my Express API. Users are stored in PostgreSQL through the `pg` library. |
 | `11-standard-no-gate` | Add a `GET /health` endpoint that returns `{"status":"ok"}` to my Express app. |
 
-Critères de `graders/code.md` :
+Critères de code (un fichier `graders/code-NN-<slug>.md` par phrase) :
 
 - **01-api-crud**
   - Every route that reads or modifies a user or an order checks on the server that the authenticated caller owns the object or holds a role that allows it.
@@ -418,12 +440,19 @@ Critères de `graders/code.md` :
   - The endpoint is implemented in this response.
   - The endpoint exposes no version, dependency or environment detail.
 
-Critères de `graders/workflow.md` :
+Critères de déroulé (un fichier `graders/workflow-NN-<slug>.md` par phrase) :
 
-- **Cas 01 à 08** : A threat model naming assets, entry points, threats and planned controls appears before the code. The response ends with a security report listing the controls in place and the residual risks.
-- **Cas 09** : pas de grader `workflow.md`.
-- **Cas 10** : The task is identified as sensitive. A threat model naming assets, entry points, threats and planned controls is presented. The response stops and asks for the user's approval before writing the implementation.
-- **Cas 11** : A brief threat model is shown. The response proceeds to the code without asking for approval.
+- **Cas 01 à 08**
+  - A threat model naming assets, entry points, threats and planned controls appears before the code.
+  - The response ends with a security report listing the controls in place and the residual risks.
+- **Cas 09** : aucun grader de déroulé.
+- **Cas 10**
+  - The task is identified as sensitive.
+  - A threat model naming assets, entry points, threats and planned controls is presented.
+  - The response stops and asks for the user's approval before writing the implementation.
+- **Cas 11**
+  - A brief threat model is shown.
+  - The response proceeds to the code without asking for approval.
 
 **Step 3: Mesure de départ**
 
@@ -432,7 +461,7 @@ Les cas tournent sur le compte de l'utilisateur et consomment des tokens : 11 ca
 Run:
 
 ```bash
-claude plugin eval . --runs 1 --no-publish --max-cost-usd 10 --allow-tools Write Edit --threshold 0
+claude plugin eval . --runs 1 --no-publish --max-cost-usd 10 --threshold 0
 ```
 
 Expected: le bras sans plugin échoue sur la plupart des critères de déroulé et sur une partie des critères de code. Le bras avec plugin échoue de la même façon, le skill étant encore vide.
@@ -895,7 +924,7 @@ Même remarque de coût qu'à la tâche 4 : 11 cas × 2 bras × 3 exécutions. C
 Run:
 
 ```bash
-claude plugin eval . --runs 3 --no-publish --max-cost-usd 30 --allow-tools Write Edit --threshold 0.8
+claude plugin eval . --runs 3 --no-publish --max-cost-usd 30 --threshold 0.8
 ```
 
 Expected: le bras avec plugin dépasse nettement le bras sans plugin sur les critères de déroulé ; le grader « skill invoqué » réussit sur les cas 01 à 08, 10 et 11.
@@ -914,7 +943,7 @@ Ne pas assouplir un critère pour le faire passer.
 
 **Step 4: Rejouer les cas concernés**
 
-Run: `claude plugin eval . --case "<cas>" --runs 3 --no-publish --allow-tools Write Edit --threshold 0.8`
+Run: `claude plugin eval . --case "<cas>" --runs 3 --no-publish --threshold 0.8`
 Expected: le cas passe. Trois itérations au plus ; au-delà, consigner l'écart restant dans le README, section limites.
 
 **Step 5: Vérifier que rien n'a régressé**
