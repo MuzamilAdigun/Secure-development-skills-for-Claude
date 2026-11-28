@@ -48,3 +48,24 @@ Cases 01, 02, 03, 04, 07, 09 and 10 keep their numbers from the first with-plugi
 - Each agent answered in a single message with no tools to run code, so step 5 of the workflow (run tests, linters, dependency audit) is not exercised by this suite.
 - The suite does not test a multi-turn conversation: the approval given after a threat model, and what the agent then writes, are not covered.
 - Results depend on the model. A different or older model may behave differently in both arms.
+
+## Activation in a real session
+
+`claude plugin eval` pre-approves the Read tool, so it cannot show permission problems. The plugin was also run outside the harness, from an empty directory:
+
+```bash
+claude --plugin-dir <repository> -p "Add a login endpoint to a new Express app. Show the code."
+```
+
+| Setup | Skill invoked | Rule file read | Result |
+|---|---|---|---|
+| No permission rule (two runs) | yes | refused | Threat model from the core rules, stop for approval, and a note that the rule file could not be read |
+| `allowed-tools: Read(${CLAUDE_SKILL_DIR}/references/**)` in SKILL.md (two runs) | **refused** | not attempted | The skill did not run; code was written with no threat model |
+| No `allowed-tools`, user rule `--allowedTools "Read(//<repository>/skills/**)"` (one run) | yes | yes | Threat model citing API rule IDs, stop for approval, no refusal |
+
+Conclusions:
+
+- A skill that grants itself tools needs approval to run. In a non-interactive run that approval cannot be given, so the skill is skipped entirely. `allowed-tools` was therefore removed.
+- Without it the skill degrades gracefully: the workflow and the twelve core rules still apply when a rule file cannot be read.
+- Rule files are referenced by absolute path through `${CLAUDE_SKILL_DIR}`, and the README documents the user-side permission rule.
+- The location of an installed plugin (`~/.claude/plugins/cache/...`) was taken from other plugins on this machine. The rule in the README was not tested against an installed copy of this plugin.

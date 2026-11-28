@@ -53,6 +53,25 @@ claude plugin marketplace add /path/to/this/repository
 claude plugin install secure-by-design@secure-by-design
 ```
 
+### Let Claude read the rule files
+
+The rule files live in the plugin's directory, outside your project, and Claude Code asks before reading files outside the project. Without a permission rule:
+
+- in an interactive session, Claude asks before reading a rule file;
+- in a non-interactive run (`claude -p`), the read is refused, and Claude says so and works from the twelve core rules only.
+
+To avoid both, allow reads of the plugin's `skills` directory in `~/.claude/settings.json`, using its absolute path with a leading double slash. Installed plugins are stored under `~/.claude/plugins/cache/`:
+
+```json
+{
+  "permissions": {
+    "allow": ["Read(//<your home directory>/.claude/plugins/cache/secure-by-design/**)"]
+  }
+}
+```
+
+The skill does not grant itself this permission: a skill that pre-approves its own tools must be approved before it runs, and in a non-interactive run it then does not run at all.
+
 A session-start hook reminds Claude to invoke the skill before writing code. To use the skill without the plugin, copy `skills/secure-by-design/` and add the block in [docs/claude-md-snippet.md](docs/claude-md-snippet.md) to your `CLAUDE.md`.
 
 ## Limits
@@ -145,6 +164,25 @@ claude plugin marketplace add /chemin/vers/ce/depot
 ```bash
 claude plugin install secure-by-design@secure-by-design
 ```
+
+#### Autoriser Claude à lire les fichiers de règles
+
+Les fichiers de règles se trouvent dans le dossier du plugin, hors de votre projet, et Claude Code demande une autorisation avant de lire un fichier hors du projet. Sans règle de permission :
+
+- en session interactive, Claude demande avant de lire un fichier de règles ;
+- en exécution non interactive (`claude -p`), la lecture est refusée ; Claude le signale et travaille avec les douze règles de base seulement.
+
+Pour éviter les deux, autorisez la lecture du dossier `skills` du plugin dans `~/.claude/settings.json`, avec son chemin absolu précédé d'une double barre oblique. Les plugins installés sont rangés sous `~/.claude/plugins/cache/` :
+
+```json
+{
+  "permissions": {
+    "allow": ["Read(//<votre dossier personnel>/.claude/plugins/cache/secure-by-design/**)"]
+  }
+}
+```
+
+Le skill ne s'accorde pas lui-même cette permission : un skill qui pré-approuve ses propres outils doit être approuvé avant de s'exécuter, et en exécution non interactive il ne s'exécute alors plus du tout.
 
 Un hook de début de session rappelle à Claude d'invoquer le skill avant d'écrire du code. Pour utiliser le skill sans le plugin, copiez `skills/secure-by-design/` et ajoutez à votre `CLAUDE.md` le bloc de [docs/claude-md-snippet.md](docs/claude-md-snippet.md).
 
