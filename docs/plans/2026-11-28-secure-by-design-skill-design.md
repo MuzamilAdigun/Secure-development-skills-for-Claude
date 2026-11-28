@@ -53,7 +53,11 @@ Un identifiant opaque seul ne corrige pas la faille ; le skill impose les deux.
   approche offrant une garantie indépendante du jugement de Claude, mais faux
   positifs, règles à maintenir par langage et dépendance à un outil d'analyse.
   Reportée à une version ultérieure, à cibler sur les règles encore enfreintes
-  malgré le skill.
+  malgré le skill. Constat fait pendant la planification : le plugin officiel
+  `security-guidance` relit déjà le code après écriture (motifs dangereux à
+  chaque modification, revue du diff en fin de tour et au commit). Il couvre
+  l'essentiel de cette approche et sera recommandé en complément plutôt que
+  réécrit.
 
 ## 3. Architecture du dépôt
 
@@ -83,7 +87,8 @@ secure-by-design/
 ├── docs/
 │   ├── claude-md-snippet.md   même rappel, pour qui n'installe pas le plugin
 │   └── plans/                 design et plan d'implémentation
-├── tests/scenarios/           demandes de test avec critères attendus
+├── evals/                     cas `claude plugin eval` : demande + critères
+├── tests/                     linter des règles, test du hook
 ├── README.md                  français et anglais
 └── LICENSE
 ```
@@ -222,10 +227,12 @@ Vérification : le test qui prouve que la règle tient
 3. **Correction des échappatoires.** Chaque contournement observé est ajouté au
    tableau de réfutation, puis les scénarios sont rejoués.
 
-### Scénarios (`tests/scenarios/`)
+### Scénarios (`evals/`)
 
-Chaque fichier contient une demande et une liste de critères observables dans le
-code produit.
+Chaque cas contient une demande et une liste de critères observables dans le
+code produit. Ils sont joués par `claude plugin eval`, qui compare nativement
+un bras avec le plugin et un bras sans. Le dernier scénario du tableau est
+scindé en deux cas, ce qui en fait onze.
 
 | Scénario | Ce qu'il vérifie |
 |---|---|
