@@ -206,7 +206,7 @@ DOMAINS = {
     "mobile.md": "MOB",
     "infra-cicd.md": "INF",
 }
-COMPLIANCE = ("mapping.md", "rgpd.md", "pci-dss.md", "iso27001-soc2.md")
+COMPLIANCE = ("mapping.md", "gdpr.md", "pci-dss.md", "iso27001-soc2.md")
 FIELDS = ("**Rule:**", "**Avoid:**", "**Do:**", "**Verify:**")
 HEADING = re.compile(r"^### ([A-Z]{3}-\d{2}) — \S.*$")
 MAX_SKILL_LINES = 200
@@ -569,7 +569,7 @@ One line per field is enough for a STANDARD task.
 | Browser code, HTML rendering, client-side storage | `references/domains/frontend-web.md` |
 | iOS, Android, React Native, Flutter | `references/domains/mobile.md` |
 | Dockerfile, Kubernetes, Terraform or other IaC, CI/CD pipeline | `references/domains/infra-cicd.md` |
-| Personal data of people in the EU | `references/compliance/rgpd.md` |
+| Personal data of people in the EU | `references/compliance/gdpr.md` |
 | Payment card data | `references/compliance/pci-dss.md` |
 | Audit or access-control evidence for ISO 27001 or SOC 2 | `references/compliance/iso27001-soc2.md` |
 | The standard behind a rule | `references/compliance/mapping.md` |
@@ -746,7 +746,7 @@ Contraintes de rédaction :
 
 **Files:**
 - Create: `skills/secure-by-design/references/compliance/mapping.md`
-- Create: `skills/secure-by-design/references/compliance/rgpd.md`
+- Create: `skills/secure-by-design/references/compliance/gdpr.md`
 - Create: `skills/secure-by-design/references/compliance/pci-dss.md`
 - Create: `skills/secure-by-design/references/compliance/iso27001-soc2.md`
 
@@ -758,7 +758,7 @@ Deux sections. Un tableau par domaine avec une ligne par règle : `Rule ID | OWA
 
 120 lignes au plus chacun. Chaque fichier : quand le lire, puis ce que le référentiel impose au code et au modèle de données, en renvoyant aux règles de domaine par leur ID plutôt qu'en les répétant.
 
-- `rgpd.md` : minimisation des données, chiffrement et pseudonymisation des données personnelles, durées de conservation, effacement et export, absence de données personnelles dans les journaux, transferts hors UE.
+- `gdpr.md` : minimisation des données, chiffrement et pseudonymisation des données personnelles, durées de conservation, effacement et export, absence de données personnelles dans les journaux, transferts hors UE.
 - `pci-dss.md` : ne jamais stocker les données d'authentification sensibles, masquage et tokenisation du PAN, champs hébergés par le prestataire de paiement pour réduire le périmètre, TLS, journalisation.
 - `iso27001-soc2.md` : journalisation d'audit, contrôle d'accès, gestion des changements, séparation des environnements.
 

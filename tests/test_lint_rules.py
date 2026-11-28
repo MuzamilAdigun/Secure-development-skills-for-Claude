@@ -46,7 +46,7 @@ class Base(unittest.TestCase):
             (dom / name).write_text(domain_text(prefix), encoding="utf-8")
             rows += [f"| {prefix}-{n:02d} | x |" for n in range(1, 11)]
         (comp / "mapping.md").write_text("\n".join(rows) + "\n", encoding="utf-8")
-        for name in ("rgpd.md", "pci-dss.md", "iso27001-soc2.md"):
+        for name in ("gdpr.md", "pci-dss.md", "iso27001-soc2.md"):
             (comp / name).write_text("x\n", encoding="utf-8")
         self.dom, self.comp = dom, comp
 

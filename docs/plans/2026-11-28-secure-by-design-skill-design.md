@@ -78,7 +78,7 @@ secure-by-design/
 │       │   └── infra-cicd.md
 │       └── compliance/
 │           ├── mapping.md     règle → identifiants des référentiels
-│           ├── rgpd.md
+│           ├── gdpr.md
 │           ├── pci-dss.md
 │           └── iso27001-soc2.md
 ├── hooks/

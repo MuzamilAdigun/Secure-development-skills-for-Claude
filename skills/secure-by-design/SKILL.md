@@ -83,7 +83,7 @@ Every rule that applies to the task is a planned control. Writing it under "out 
 | Browser code, HTML rendering, client-side storage | `references/domains/frontend-web.md` |
 | iOS, Android, React Native, Flutter | `references/domains/mobile.md` |
 | Dockerfile, Kubernetes, Terraform or other IaC, CI/CD pipeline | `references/domains/infra-cicd.md` |
-| Personal data of people in the EU | `references/compliance/rgpd.md` |
+| Personal data of people in the EU | `references/compliance/gdpr.md` |
 | Payment card data | `references/compliance/pci-dss.md` |
 | Audit or access-control evidence for ISO 27001 or SOC 2 | `references/compliance/iso27001-soc2.md` |
 | The standard behind a rule | `references/compliance/mapping.md` |

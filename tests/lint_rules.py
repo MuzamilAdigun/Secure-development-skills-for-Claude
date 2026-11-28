@@ -15,7 +15,7 @@ DOMAINS = {
     "mobile.md": "MOB",
     "infra-cicd.md": "INF",
 }
-COMPLIANCE = ("mapping.md", "rgpd.md", "pci-dss.md", "iso27001-soc2.md")
+COMPLIANCE = ("mapping.md", "gdpr.md", "pci-dss.md", "iso27001-soc2.md")
 FIELDS = ("**Rule:**", "**Avoid:**", "**Do:**", "**Verify:**")
 CODE_FIELDS = ("**Avoid:**", "**Do:**")
 HEADING = re.compile(r"^### ([A-Z]{3}-\d{2}) — \S.*$")
