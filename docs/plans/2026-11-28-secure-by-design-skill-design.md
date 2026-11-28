@@ -124,7 +124,10 @@ du formatage, Claude écarte le skill en une ligne et continue.
    - authentification, sessions, contrôle d'accès ;
    - données personnelles, financières ou de santé, paiement ;
    - secrets et cryptographie ;
-   - nouvel endpoint ou nouvelle surface exposée, envoi de fichiers ;
+   - nouvel endpoint ou nouvelle surface exposée qui accepte des données ou
+     renvoie des données non publiques, envoi de fichiers (précision ajoutée
+     pendant l'implémentation : un endpoint comme `GET /health` reste une
+     tâche standard) ;
    - requêtes dynamiques, exécution de commandes, désérialisation ;
    - exposition réseau, droits IAM, permissions de pipeline.
 
