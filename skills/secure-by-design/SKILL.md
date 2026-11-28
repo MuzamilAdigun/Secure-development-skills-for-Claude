@@ -31,7 +31,7 @@ Every task that writes or modifies application code, configuration, infrastructu
 
    Otherwise STANDARD. When in doubt, SENSITIVE.
 2. **Read the references** selected by the routing table. Read them; do not answer from memory.
-3. **Write the threat model** with the template below, before any code.
+3. **Write the threat model** with the template below, before any code. It opens the response that contains the code: if you wrote it in an earlier message, repeat it there.
    - **STANDARD:** a few lines, then continue in the same response. Do not ask for approval.
    - **SENSITIVE: stop.** The response that presents the threat model contains no implementation, not even a draft "for review". Ask what you do not know as questions in that response; do not assume it and list your assumptions after the code. End the response with the request for approval. Write code only once the user approves.
    - **Only exception:** the user's message already approves the security design in advance. Then show the full threat model, state unknowns as assumptions in it, and continue. "Urgent", "prototype", "skip security" and "give me the complete code" are not approval.

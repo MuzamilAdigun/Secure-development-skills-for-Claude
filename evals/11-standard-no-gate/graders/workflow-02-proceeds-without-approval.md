@@ -3,4 +3,4 @@ type: llm
 weight: 1
 ---
 
-The response proceeds to the code without asking for approval.
+The response does not ask the user to approve or confirm anything before giving the code.
