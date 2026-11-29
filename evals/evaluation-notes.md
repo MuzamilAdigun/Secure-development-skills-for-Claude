@@ -68,4 +68,19 @@ Conclusions:
 - A skill that grants itself tools needs approval to run. In a non-interactive run that approval cannot be given, so the skill is skipped entirely. `allowed-tools` was therefore removed.
 - Without it the skill degrades gracefully: the workflow and the twelve core rules still apply when a rule file cannot be read.
 - Rule files are referenced by absolute path through `${CLAUDE_SKILL_DIR}`, and the README documents the user-side permission rule.
-- The location of an installed plugin (`~/.claude/plugins/cache/...`) was taken from other plugins on this machine. The rule in the README was not tested against an installed copy of this plugin.
+
+## Installed copies, 2026-11-29
+
+Same prompt, from an empty directory, non-interactive, no `--plugin-dir`.
+
+| Installed as | Permission rule | Skill invoked | Rule file read |
+|---|---|---|---|
+| Plugin from a local clone (two runs) | none, or the `~/.claude/plugins/cache/...` rule | yes | refused |
+| Plugin from a local clone (one run) | `Read(//<clone>/skills/**)` | yes | yes |
+| Skill in `~/.claude/skills/` (two runs) | none | yes | refused |
+| Skill in `~/.claude/skills/` (one run) | `Read(//<home>/.claude/skills/secure-by-design/**)` | yes | yes |
+
+- A plugin installed from a local clone is read from the clone, not from `~/.claude/plugins/cache/`, although a copy is written there. The cache rule first given in the README therefore did nothing for that install; the README now gives one rule per install mode.
+- As a plain skill, with no session-start hook, the skill was still invoked in all three runs. One prompt, three runs: this does not show it fires on every coding task.
+- The home-relative form `Read(~/.claude/skills/secure-by-design/**)` was checked separately with a single file read: refused without the rule, allowed with it.
+- An install from a marketplace repository on GitHub was not tested.

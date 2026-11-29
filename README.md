@@ -37,6 +37,22 @@ Rules are tagged with OWASP Top 10:2025, OWASP API Security Top 10 2023, OWASP A
 
 ## Install
 
+There are two ways. Both give the same workflow and the same rules.
+
+### As a skill
+
+Copy the skill into `~/.claude/skills/` (every project) or into a project's `.claude/skills/`:
+
+```bash
+cp -R skills/secure-by-design ~/.claude/skills/
+```
+
+Claude then invokes it from its description when it is about to write code. There is no session-start hook in this mode. To make the reminder systematic, add the block in [docs/claude-md-snippet.md](docs/claude-md-snippet.md) to your `CLAUDE.md`.
+
+### As a plugin
+
+The plugin adds a session-start hook that reminds Claude to invoke the skill before writing code.
+
 From a marketplace repository (Claude Code 2.1.275 or later):
 
 ```
@@ -55,24 +71,32 @@ claude plugin install secure-by-design@secure-by-design
 
 ### Let Claude read the rule files
 
-The rule files live in the plugin's directory, outside your project, and Claude Code asks before reading files outside the project. Without a permission rule:
+The rule files live in the skill's directory, outside your project, and Claude Code asks before reading files outside the project. Without a permission rule:
 
 - in an interactive session, Claude asks before reading a rule file;
 - in a non-interactive run (`claude -p`), the read is refused, and Claude says so and works from the twelve core rules only.
 
-To avoid both, allow reads of the plugin's `skills` directory in `~/.claude/settings.json`, using its absolute path with a leading double slash. Installed plugins are stored under `~/.claude/plugins/cache/`:
+To avoid both, allow reads of that directory in `~/.claude/settings.json`:
 
 ```json
 {
   "permissions": {
-    "allow": ["Read(//<your home directory>/.claude/plugins/cache/secure-by-design/**)"]
+    "allow": ["Read(~/.claude/skills/secure-by-design/**)"]
   }
 }
 ```
 
-The skill does not grant itself this permission: a skill that pre-approves its own tools must be approved before it runs, and in a non-interactive run it then does not run at all.
+The path depends on how you installed:
 
-A session-start hook reminds Claude to invoke the skill before writing code. To use the skill without the plugin, copy `skills/secure-by-design/` and add the block in [docs/claude-md-snippet.md](docs/claude-md-snippet.md) to your `CLAUDE.md`.
+| Installed as | Rule |
+|---|---|
+| Skill in `~/.claude/skills/` | `Read(~/.claude/skills/secure-by-design/**)` |
+| Plugin from a local clone | `Read(//<absolute path of the clone>/skills/**)`. Claude Code reads the plugin from the clone itself, not from a copy |
+| Plugin from a marketplace repository | Expected under `~/.claude/plugins/cache/`. Not tested |
+
+If you are unsure, run once without a rule: Claude names the exact path it was refused.
+
+The skill does not grant itself this permission: a skill that pre-approves its own tools must be approved before it runs, and in a non-interactive run it then does not run at all.
 
 ## Limits
 
@@ -149,6 +173,22 @@ Les règles sont étiquetées avec l'OWASP Top 10:2025, l'OWASP API Security Top
 
 ### Installation
 
+Deux façons, qui donnent le même déroulé et les mêmes règles.
+
+#### En skill
+
+Copiez le skill dans `~/.claude/skills/` (tous vos projets) ou dans le dossier `.claude/skills/` d'un projet :
+
+```bash
+cp -R skills/secure-by-design ~/.claude/skills/
+```
+
+Claude l'invoque alors d'après sa description quand il s'apprête à écrire du code. Il n'y a pas de hook de début de session dans ce mode. Pour rendre le rappel systématique, ajoutez à votre `CLAUDE.md` le bloc de [docs/claude-md-snippet.md](docs/claude-md-snippet.md).
+
+#### En plugin
+
+Le plugin ajoute un hook de début de session qui rappelle à Claude d'invoquer le skill avant d'écrire du code.
+
 Depuis un dépôt marketplace (Claude Code 2.1.275 ou plus récent) :
 
 ```
@@ -167,24 +207,32 @@ claude plugin install secure-by-design@secure-by-design
 
 #### Autoriser Claude à lire les fichiers de règles
 
-Les fichiers de règles se trouvent dans le dossier du plugin, hors de votre projet, et Claude Code demande une autorisation avant de lire un fichier hors du projet. Sans règle de permission :
+Les fichiers de règles se trouvent dans le dossier du skill, hors de votre projet, et Claude Code demande une autorisation avant de lire un fichier hors du projet. Sans règle de permission :
 
 - en session interactive, Claude demande avant de lire un fichier de règles ;
 - en exécution non interactive (`claude -p`), la lecture est refusée ; Claude le signale et travaille avec les douze règles de base seulement.
 
-Pour éviter les deux, autorisez la lecture du dossier `skills` du plugin dans `~/.claude/settings.json`, avec son chemin absolu précédé d'une double barre oblique. Les plugins installés sont rangés sous `~/.claude/plugins/cache/` :
+Pour éviter les deux, autorisez la lecture de ce dossier dans `~/.claude/settings.json` :
 
 ```json
 {
   "permissions": {
-    "allow": ["Read(//<votre dossier personnel>/.claude/plugins/cache/secure-by-design/**)"]
+    "allow": ["Read(~/.claude/skills/secure-by-design/**)"]
   }
 }
 ```
 
-Le skill ne s'accorde pas lui-même cette permission : un skill qui pré-approuve ses propres outils doit être approuvé avant de s'exécuter, et en exécution non interactive il ne s'exécute alors plus du tout.
+Le chemin dépend du mode d'installation :
 
-Un hook de début de session rappelle à Claude d'invoquer le skill avant d'écrire du code. Pour utiliser le skill sans le plugin, copiez `skills/secure-by-design/` et ajoutez à votre `CLAUDE.md` le bloc de [docs/claude-md-snippet.md](docs/claude-md-snippet.md).
+| Installé en | Règle |
+|---|---|
+| Skill dans `~/.claude/skills/` | `Read(~/.claude/skills/secure-by-design/**)` |
+| Plugin depuis un clone local | `Read(//<chemin absolu du clone>/skills/**)`. Claude Code lit le plugin dans le clone lui-même, pas dans une copie |
+| Plugin depuis un dépôt marketplace | Attendu sous `~/.claude/plugins/cache/`. Non testé |
+
+En cas de doute, lancez une fois sans règle : Claude nomme le chemin exact qui lui a été refusé.
+
+Le skill ne s'accorde pas lui-même cette permission : un skill qui pré-approuve ses propres outils doit être approuvé avant de s'exécuter, et en exécution non interactive il ne s'exécute alors plus du tout.
 
 ### Limites
 
