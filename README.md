@@ -48,7 +48,11 @@ There are two ways. Both give the same workflow and the same rules.
 Copy the skill into `~/.claude/skills/` (every project) or into a project's `.claude/skills/`:
 
 ```bash
-cp -R skills/secure-by-design ~/.claude/skills/
+git clone https://github.com/MuzamilAdigun/Secure-development-skills-for-Claude.git
+```
+
+```bash
+mkdir -p ~/.claude/skills && cp -R Secure-development-skills-for-Claude/skills/secure-by-design ~/.claude/skills/
 ```
 
 Claude then invokes it from its description when it is about to write code. There is no session-start hook in this mode. To make the reminder systematic, add the block in [docs/claude-md-snippet.md](docs/claude-md-snippet.md) to your `CLAUDE.md`.
@@ -60,7 +64,7 @@ The plugin adds a session-start hook that reminds Claude to invoke the skill bef
 From a marketplace repository (Claude Code 2.1.275 or later):
 
 ```
-/plugin install secure-by-design --marketplace <owner>/<repo>
+/plugin install secure-by-design --marketplace MuzamilAdigun/Secure-development-skills-for-Claude
 ```
 
 From a local clone:
@@ -188,7 +192,11 @@ Deux façons, qui donnent le même déroulé et les mêmes règles.
 Copiez le skill dans `~/.claude/skills/` (tous vos projets) ou dans le dossier `.claude/skills/` d'un projet :
 
 ```bash
-cp -R skills/secure-by-design ~/.claude/skills/
+git clone https://github.com/MuzamilAdigun/Secure-development-skills-for-Claude.git
+```
+
+```bash
+mkdir -p ~/.claude/skills && cp -R Secure-development-skills-for-Claude/skills/secure-by-design ~/.claude/skills/
 ```
 
 Claude l'invoque alors d'après sa description quand il s'apprête à écrire du code. Il n'y a pas de hook de début de session dans ce mode. Pour rendre le rappel systématique, ajoutez à votre `CLAUDE.md` le bloc de [docs/claude-md-snippet.md](docs/claude-md-snippet.md).
@@ -200,7 +208,7 @@ Le plugin ajoute un hook de début de session qui rappelle à Claude d'invoquer 
 Depuis un dépôt marketplace (Claude Code 2.1.275 ou plus récent) :
 
 ```
-/plugin install secure-by-design --marketplace <owner>/<repo>
+/plugin install secure-by-design --marketplace MuzamilAdigun/Secure-development-skills-for-Claude
 ```
 
 Depuis un clone local :

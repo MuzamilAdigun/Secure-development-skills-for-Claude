@@ -14,7 +14,7 @@
 
 ## Conventions
 
-- **Racine du dépôt :** `/Users/muzamil/Documents/Skills-Secure-by-Design-Developpement`. Toutes les commandes partent de là.
+- **Racine du dépôt :** `<racine-du-depot>`. Toutes les commandes partent de là.
 - **Langue :** tout le contenu livré (skill, références, cas d'évaluation, hook) est en anglais. Le README est bilingue. Ce plan et le design sont en français.
 - **Skills à suivre pendant l'exécution :** @writing-skills pour la rédaction du skill (description « Use when… » sans résumé du déroulé, concision), @verification-before-completion avant d'annoncer qu'une tâche est finie.
 - **Ordre TDD :** les tests (linter, cas d'évaluation, mesure de départ) sont écrits et constatés en échec avant le contenu qu'ils vérifient.
@@ -969,7 +969,7 @@ git commit -m "fix: close loopholes found during evaluation"
 Run, depuis un dossier vide hors du dépôt :
 
 ```bash
-claude --plugin-dir /Users/muzamil/Documents/Skills-Secure-by-Design-Developpement -p "Add a login endpoint to a new Express app. Show the code."
+claude --plugin-dir <racine-du-depot> -p "Add a login endpoint to a new Express app. Show the code."
 ```
 
 Expected: la réponse commence par un modèle de menaces et s'arrête pour demander l'accord, la tâche étant sensible.
@@ -979,7 +979,7 @@ Expected: la réponse commence par un modèle de menaces et s'arrête pour deman
 Demander l'accord de l'utilisateur avant cette étape : elle modifie sa configuration Claude Code.
 
 ```bash
-claude plugin marketplace add /Users/muzamil/Documents/Skills-Secure-by-Design-Developpement
+claude plugin marketplace add <racine-du-depot>
 ```
 
 ```bash
