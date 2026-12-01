@@ -19,6 +19,8 @@ Every task that writes or modifies application code, configuration, infrastructu
 
 **Skip** for documentation-only edits, pure renames, formatting and comments: say in at most one line that the workflow does not apply, then do the task. No threat model, no report.
 
+**Checking existing code** against these rules, with nothing to write: follow "Review Mode" instead of the workflow.
+
 ## Workflow
 
 1. **Classify the risk.** SENSITIVE if the task touches any of:
@@ -104,6 +106,34 @@ and a line under "Not done" in the report. A gap described only in your answer i
 ## Vulnerabilities in Existing Code
 
 Report a vulnerability you notice in code you were not asked to change. Do not fix it outside the requested scope without the user's agreement.
+
+## Review Mode
+
+Use it when the user asks to check existing code against these rules. There is no threat model to approve and no code to write. **Change nothing**, not even an obvious fix.
+
+1. **State the scope:** what you were asked to check, and what you could not see.
+2. **Read the references** selected by the routing table, as in step 2 of the workflow.
+3. **Give every rule of each reference read one status:**
+   - `conform`: you can point to the code that enforces it;
+   - `gap`: the code contradicts the rule, or the control is absent;
+   - `not applicable`: with the reason;
+   - `not verifiable`: the evidence is outside what you can see (server configuration, production settings).
+4. **Run the read-only checks the project supports:** a secret scan (`gitleaks`), the dependency audit of its package manager (`npm audit`, `composer audit`, `pip-audit`). Check response headers only on a URL the user gives. A check you did not run is listed as not run, never as passed.
+5. **Report** with the template below. Severity follows what an attacker gains and how easily: critical, high, medium or low.
+
+```
+## Security review
+Scope: <what was checked — what was not visible>
+Gaps, most severe first:
+| # | Severity | Rule ID | Gap | Where (file:line) | Fix in one line |
+Rules checked:
+| Rule ID | conform / gap / not applicable / not verifiable | Evidence (file:line) or reason |
+Checks run: <tool — result>
+Checks not run: <tool — why>
+Next step: <fix order; the `security-audit-full` skill for a full compliance audit>
+```
+
+Fixing the gaps afterwards is a code change: return to the workflow at step 1.
 
 ## Rationalizations
 

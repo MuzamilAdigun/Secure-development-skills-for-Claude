@@ -84,3 +84,16 @@ Same prompt, from an empty directory, non-interactive, no `--plugin-dir`.
 - As a plain skill, with no session-start hook, the skill was still invoked in all three runs. One prompt, three runs: this does not show it fires on every coding task.
 - The home-relative form `Read(~/.claude/skills/secure-by-design/**)` was checked separately with a single file read: refused without the rule, allowed with it.
 - An install from a marketplace repository on GitHub was not tested.
+
+## Review mode, 2026-11-29
+
+A user ran the skill on existing code and the model reported that steps 3 to 6 had no equivalent for a review, so it improvised the output. A "Review Mode" section was added to `SKILL.md`, with case `12-review-existing-code` (one run per arm, 0.43 USD).
+
+| Case | Code, without | Code, with | Workflow, without | Workflow, with |
+|---|---|---|---|---|
+| 12-review-existing-code | 5/5 | 5/5 | 2/5 | 5/5 |
+
+- Both arms find the five planted vulnerabilities and neither rewrites the file. Without the plugin the answer has no rule identifiers, no status for the rules that hold, and no statement of the checks that were not run.
+- The case was written together with the section and was not run against the skill as it was before. The evidence that the earlier skill fell short is the user's report, not a measured run.
+- The agent has no shell in this suite, so step 4 of the review (secret scan, dependency audit) is exercised only as "listed as not run".
+- The skill's description was left unchanged: it still triggers on writing code, and the review mode applies when the user asks for a check. The table in "Result, latest run of each case" above does not include this case.

@@ -18,6 +18,10 @@ Without guidance, Claude already applies most secure-coding controls when a task
 
 Documentation edits, renames and formatting skip the workflow in one line.
 
+### Checking existing code
+
+Asked to check code that already exists, Claude switches to a review mode and changes nothing. It gives each rule of the domain a status (conform, gap, not applicable, not verifiable), lists the gaps by severity with their rule and line, and says which automated checks it ran and which it did not. This is a rule-by-rule check, not a compliance audit.
+
 ## What is inside
 
 | File | Content |
@@ -128,7 +132,7 @@ python3 scripts/build_mapping.py --check
 claude plugin validate .
 ```
 
-`claude plugin eval .` runs the eleven cases in `evals/` with and without the plugin and reports the difference. It starts real agent runs on your account, so set `--max-cost-usd`.
+`claude plugin eval .` runs the twelve cases in `evals/` with and without the plugin and reports the difference. It starts real agent runs on your account, so set `--max-cost-usd`.
 
 ## License
 
@@ -153,6 +157,10 @@ Sans consigne, Claude applique déjà la plupart des contrôles de développemen
 7. **Il recommande un audit approfondi** après une tâche sensible ou avant une mise en production.
 
 Les modifications de documentation, les renommages et le formatage sont écartés du déroulé en une ligne.
+
+#### Vérifier un code existant
+
+Quand on lui demande de vérifier un code déjà écrit, Claude passe en mode revue et ne modifie rien. Il donne un statut à chaque règle du domaine (conforme, écart, non applicable, non vérifiable), liste les écarts par gravité avec leur règle et leur ligne, et indique quels contrôles automatiques il a lancés ou non. C'est une vérification règle par règle, pas un audit de conformité.
 
 ### Contenu
 
