@@ -14,7 +14,7 @@ Without guidance, Claude already applies most secure-coding controls when a task
 4. **Writes the code following the rules.** A control that is declined or cannot be applied is marked `TODO-SECURITY` in the code, at the line, never only mentioned in the answer.
 5. **Verifies** that each planned control is in the code and, for sensitive tasks, writes negative security tests.
 6. **Reports**: controls in place, residual risks, what was not done.
-7. **Recommends a deeper audit** after a sensitive task or before a release.
+7. **Recommends a deeper audit** after a sensitive task or before a release: the [`security-audit-full`](#recommended-companion-security-audit-full) command.
 
 Documentation edits, renames and formatting skip the workflow in one line.
 
@@ -106,6 +106,22 @@ If you are unsure, run once without a rule: Claude names the exact path it was r
 
 The skill does not grant itself this permission: a skill that pre-approves its own tools must be approved before it runs, and in a non-interactive run it then does not run at all.
 
+## Recommended companion: security-audit-full
+
+This skill guides the writing of code. It does not audit a whole project. After a sensitive change or before a release, Claude recommends the `security-audit-full` command, which runs nine compliance audits in parallel (OWASP, SOC 2, GDPR, ISO 27001, PCI-DSS, NIST SP 800-53, NIST SSDF, CIS, HIPAA). It is a separate project:
+
+[https://github.com/MuzamilAdigun/Claude-Code-Security-Audit](https://github.com/MuzamilAdigun/Claude-Code-Security-Audit)
+
+```bash
+git clone https://github.com/MuzamilAdigun/Claude-Code-Security-Audit.git
+```
+
+```bash
+mkdir -p ~/.claude/commands && cp Claude-Code-Security-Audit/commands/security-audit-*.md ~/.claude/commands/
+```
+
+When it is not installed, Claude gives this link with its recommendation.
+
 ## Limits
 
 - This is guidance, not a guarantee. Claude can still make mistakes; the plugin lowers their number, it does not remove them.
@@ -158,7 +174,7 @@ Sans consigne, Claude applique déjà la plupart des contrôles de développemen
 4. **Il écrit le code en suivant les règles.** Un contrôle refusé ou inapplicable est marqué `TODO-SECURITY` dans le code, à la ligne concernée, jamais seulement mentionné dans la réponse.
 5. **Il vérifie** que chaque contrôle prévu est dans le code et, pour une tâche sensible, écrit des tests de sécurité négatifs.
 6. **Il rend compte** : contrôles en place, risques résiduels, ce qui n'a pas été fait.
-7. **Il recommande un audit approfondi** après une tâche sensible ou avant une mise en production.
+7. **Il recommande un audit approfondi** après une tâche sensible ou avant une mise en production : la commande [`security-audit-full`](#complément-recommandé--security-audit-full).
 
 Les modifications de documentation, les renommages et le formatage sont écartés du déroulé en une ligne.
 
@@ -249,6 +265,22 @@ Le chemin dépend du mode d'installation :
 En cas de doute, lancez une fois sans règle : Claude nomme le chemin exact qui lui a été refusé.
 
 Le skill ne s'accorde pas lui-même cette permission : un skill qui pré-approuve ses propres outils doit être approuvé avant de s'exécuter, et en exécution non interactive il ne s'exécute alors plus du tout.
+
+### Complément recommandé : security-audit-full
+
+Ce skill guide l'écriture du code. Il n'audite pas un projet entier. Après un changement sensible ou avant une mise en production, Claude recommande la commande `security-audit-full`, qui lance neuf audits de conformité en parallèle (OWASP, SOC 2, RGPD, ISO 27001, PCI-DSS, NIST SP 800-53, NIST SSDF, CIS, HIPAA). C'est un projet distinct :
+
+[https://github.com/MuzamilAdigun/Claude-Code-Security-Audit](https://github.com/MuzamilAdigun/Claude-Code-Security-Audit)
+
+```bash
+git clone https://github.com/MuzamilAdigun/Claude-Code-Security-Audit.git
+```
+
+```bash
+mkdir -p ~/.claude/commands && cp Claude-Code-Security-Audit/commands/security-audit-*.md ~/.claude/commands/
+```
+
+Quand elle n'est pas installée, Claude donne ce lien avec sa recommandation.
 
 ### Limites
 
