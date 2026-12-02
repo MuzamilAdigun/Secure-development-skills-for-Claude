@@ -36,3 +36,11 @@ assert "secure-by-design:secure-by-design" in ctx, hook
 assert "Skill" in ctx, hook
 print("PASS session-start output via hooks.json command")
 '
+
+# Negative test: the hook output is fixed. Shell syntax in stdin or in the
+# environment is neither executed nor echoed.
+hostile="$(printf '%s' '{"source":"$(echo INJECTED)`echo INJECTED`","session_id":"\"; echo INJECTED #"}' \
+  | CLAUDE_PLUGIN_ROOT="$plugin_root" INJECT='$(echo INJECTED)' sh -c "$command" '$(echo INJECTED)')"
+[ "$hostile" = "$output" ] || { echo "FAIL hook output depends on stdin, arguments or environment"; exit 1; }
+case "$hostile" in *INJECTED*) echo "FAIL hook echoed its input"; exit 1 ;; esac
+echo "PASS hook output is fixed whatever the input"

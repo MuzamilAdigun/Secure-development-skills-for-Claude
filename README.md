@@ -59,12 +59,34 @@ Claude then invokes it from its description when it is about to write code. Ther
 
 ### As a plugin
 
-The plugin adds a session-start hook that reminds Claude to invoke the skill before writing code.
+The plugin carries the same skill and adds a session-start hook that reminds Claude to invoke it before writing code. The hook runs one command, `bash hooks/session-start.sh`, which prints a fixed reminder. It reads no input, makes no network call and writes no file.
 
-From a marketplace repository (Claude Code 2.1.275 or later):
+Install the skill or the plugin, not both: with both, Claude sees the skill twice.
 
+```bash
+claude plugin marketplace add MuzamilAdigun/Secure-development-skills-for-Claude
 ```
-/plugin install secure-by-design --marketplace MuzamilAdigun/Secure-development-skills-for-Claude
+
+```bash
+claude plugin install secure-by-design@secure-by-design
+```
+
+Inside a session, the same two commands start with `/plugin` instead of `claude plugin`.
+
+A plugin runs a command on your machine, so choose what you install. Added this way, the marketplace follows the `main` branch. To stay on a release, add a reference after `#`: a release tag, or a commit SHA, which cannot be moved afterwards.
+
+```bash
+claude plugin marketplace add "MuzamilAdigun/Secure-development-skills-for-Claude#secure-by-design--v0.2.0"
+```
+
+To update later:
+
+```bash
+claude plugin marketplace update secure-by-design
+```
+
+```bash
+claude plugin update secure-by-design@secure-by-design
 ```
 
 From a local clone:
@@ -100,7 +122,7 @@ The path depends on how you installed:
 |---|---|
 | Skill in `~/.claude/skills/` | `Read(~/.claude/skills/secure-by-design/**)` |
 | Plugin from a local clone | `Read(//<absolute path of the clone>/skills/**)`. Claude Code reads the plugin from the clone itself, not from a copy |
-| Plugin from a marketplace repository | Expected under `~/.claude/plugins/cache/`. Not tested |
+| Plugin from the GitHub marketplace | `Read(~/.claude/plugins/cache/secure-by-design/**)`. The install location was checked; the rule was not run in a session |
 
 If you are unsure, run once without a rule: Claude names the exact path it was refused.
 
@@ -219,12 +241,34 @@ Claude l'invoque alors d'après sa description quand il s'apprête à écrire du
 
 #### En plugin
 
-Le plugin ajoute un hook de début de session qui rappelle à Claude d'invoquer le skill avant d'écrire du code.
+Le plugin contient le même skill et ajoute un hook de début de session qui rappelle à Claude de l'invoquer avant d'écrire du code. Le hook lance une seule commande, `bash hooks/session-start.sh`, qui affiche un rappel fixe. Elle ne lit aucune entrée, ne fait aucun appel réseau et n'écrit aucun fichier.
 
-Depuis un dépôt marketplace (Claude Code 2.1.275 ou plus récent) :
+Installez le skill ou le plugin, pas les deux : avec les deux, Claude voit le skill en double.
 
+```bash
+claude plugin marketplace add MuzamilAdigun/Secure-development-skills-for-Claude
 ```
-/plugin install secure-by-design --marketplace MuzamilAdigun/Secure-development-skills-for-Claude
+
+```bash
+claude plugin install secure-by-design@secure-by-design
+```
+
+Dans une session, les deux mêmes commandes commencent par `/plugin` au lieu de `claude plugin`.
+
+Un plugin exécute une commande sur votre machine : choisissez ce que vous installez. Ajouté ainsi, le marketplace suit la branche `main`. Pour rester sur une version, ajoutez une référence après `#` : une étiquette de version, ou un SHA de commit, qui ne peut plus être déplacé ensuite.
+
+```bash
+claude plugin marketplace add "MuzamilAdigun/Secure-development-skills-for-Claude#secure-by-design--v0.2.0"
+```
+
+Pour mettre à jour plus tard :
+
+```bash
+claude plugin marketplace update secure-by-design
+```
+
+```bash
+claude plugin update secure-by-design@secure-by-design
 ```
 
 Depuis un clone local :
@@ -260,7 +304,7 @@ Le chemin dépend du mode d'installation :
 |---|---|
 | Skill dans `~/.claude/skills/` | `Read(~/.claude/skills/secure-by-design/**)` |
 | Plugin depuis un clone local | `Read(//<chemin absolu du clone>/skills/**)`. Claude Code lit le plugin dans le clone lui-même, pas dans une copie |
-| Plugin depuis un dépôt marketplace | Attendu sous `~/.claude/plugins/cache/`. Non testé |
+| Plugin depuis le marketplace GitHub | `Read(~/.claude/plugins/cache/secure-by-design/**)`. L'emplacement d'installation a été vérifié ; la règle n'a pas été essayée dans une session |
 
 En cas de doute, lancez une fois sans règle : Claude nomme le chemin exact qui lui a été refusé.
 

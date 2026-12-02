@@ -1,10 +1,20 @@
 {
   "name": "secure-by-design",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Makes Claude design security before writing code: a risk-proportionate threat model, non-negotiable secure coding rules, and domain rule sets mapped to OWASP Top 10, OWASP API Security Top 10, ASVS, MASVS, CWE Top 25 and NIST SSDF.",
   "author": {
     "name": "Muzamil Kolawole"
   },
+  "homepage": "https://github.com/MuzamilAdigun/Secure-development-skills-for-Claude",
+  "repository": "https://github.com/MuzamilAdigun/Secure-development-skills-for-Claude",
   "license": "MIT",
-  "keywords": ["security", "secure-by-design", "owasp", "asvs", "ssdf", "threat-model", "appsec"]
+  "keywords": [
+    "security",
+    "secure-by-design",
+    "owasp",
+    "asvs",
+    "ssdf",
+    "threat-model",
+    "appsec"
+  ]
 }

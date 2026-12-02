@@ -97,3 +97,11 @@ A user ran the skill on existing code and the model reported that steps 3 to 6 h
 - The case was written together with the section and was not run against the skill as it was before. The evidence that the earlier skill fell short is the user's report, not a measured run.
 - The agent has no shell in this suite, so step 4 of the review (secret scan, dependency audit) is exercised only as "listed as not run".
 - The skill's description was left unchanged: it still triggers on writing code, and the review mode applies when the user asks for a check. The table in "Result, latest run of each case" above does not include this case.
+
+## Plugin install from GitHub, 2026-12-02
+
+Run in a throwaway configuration directory (`CLAUDE_CONFIG_DIR`), so nothing was installed in the author's own configuration.
+
+- `claude plugin marketplace add <owner>/<repo>` then `claude plugin install secure-by-design@secure-by-design`: both succeed. The plugin is installed under `plugins/cache/secure-by-design/secure-by-design/<version>/`.
+- `claude plugin marketplace add "<owner>/<repo>#<commit SHA>"` succeeds and records the reference, so an install can be pinned.
+- No session was run from that configuration, because it holds no sign-in. The read rule for the cache path is therefore still not exercised in a session.

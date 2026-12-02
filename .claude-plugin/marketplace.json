@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Secure-by-design development guidance for Claude Code",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
